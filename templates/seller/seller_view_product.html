@@ -1,0 +1,45 @@
+
+{% extends 'seller/seller_base.html' %}
+
+
+                    {% block content %}
+
+<table class="table table-striped-columns">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Price</th>
+      <th scope="col">Quantity</th>
+      <th scope="col">Image</th>
+          <th>Brand</th>
+        <th scope="col">Category</th>
+
+    </tr>
+  </thead>
+  <tbody>
+  {% for Product in data %}
+    <tr>
+      <th scope="row">1</th>
+
+
+      <td>{{Product.name}}</td>
+      <td>{{Product.price}}</td>
+      <td>{{Product.quantity}}</td>
+      <td>{{Product.image}}</td>
+      <td>{{Product.brand}}</td>
+      <td>{{Product.category}}</td>
+      <td><a href="{% url 'delete_product' Product.id %}">Delete</a></td>
+      <td><a href="{% url 'update_product' Product.id %}">Update</a></td>
+
+
+
+
+    </tr>
+  {% endfor %}
+
+
+  </tbody>
+</table>
+
+{% endblock %}
