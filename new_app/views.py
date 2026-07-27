@@ -1,12 +1,11 @@
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
 
 from new_app.forms import sellerForm, loginForm, customerForm, productForm
 
 
 # Create your views here.
-def home(request):
-    return render(request, 'index.html')
+
 def dashboard(request):
     return render(request, 'dashboard.html')
 
@@ -67,7 +66,7 @@ def Login(request):
             if user.is_seller:
                 return redirect('seller_view')
             elif user.is_customer:
-                return redirect('customer_view')
+                return redirect('customer_view_product')
             elif user.is_staff:
                 return redirect('admin_view')
         else:
@@ -75,5 +74,7 @@ def Login(request):
     return render(request, 'login.html')
 
 
-
+def logout_view(request):
+    logout(request)
+    return redirect("customer_view_product")
 

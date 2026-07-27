@@ -26,16 +26,14 @@ def add_product(request):
 
 
 def view_product(request):
-    login_user=request.user
-    seller_data=seller.objects.get(user=login_user)
-
+    seller_data = seller.objects.get(user=request.user)
     data = Product.objects.filter(seller_data=seller_data)
 
-    print(data)
-
-
-    return render(request, "seller/seller_view_product.html", {"data": data})
-
+    return render(
+        request,
+        "seller/seller_view_product.html",
+        {"data": data}
+    )
 def delete_product(request, id):
     data = Product.objects.get(id=id)
     data.delete()
@@ -54,5 +52,6 @@ def update_product(request, id):
         form = productForm(instance=data)
 
     return render(request, "seller/update_product.html", {"form3": form})
+
 
 

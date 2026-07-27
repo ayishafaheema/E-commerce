@@ -18,19 +18,18 @@
     </tr>
   </thead>
   <tbody>
-  {% for Product in data %}
+  {% for product in data %}
     <tr>
-      <th scope="row">1</th>
+      <th>{{ forloop.counter }}</th>
 
-
-      <td>{{Product.name}}</td>
-      <td>{{Product.price}}</td>
-      <td>{{Product.quantity}}</td>
-      <td>{{Product.image}}</td>
-      <td>{{Product.brand}}</td>
-      <td>{{Product.category}}</td>
-      <td><a href="{% url 'delete_product' Product.id %}">Delete</a></td>
-      <td><a href="{% url 'update_product' Product.id %}">Update</a></td>
+      <td>{{product.name}}</td>
+      <td>{{product.price}}</td>
+      <td>{{product.quantity}}</td>
+      <td>    <img src="{{ product.image.url }}" width="80"> </td>
+      <td>{{product.brand}}</td>
+      <td>{{product.category}}</td>
+      <td><a href="{% url 'delete_product' product.id %}">Delete</a></td>
+      <td><a href="{% url 'update_product' product.id %}">Update</a></td>
 
 
 

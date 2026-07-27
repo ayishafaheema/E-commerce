@@ -42,3 +42,40 @@ class Product(models.Model):
         max_length=10,
         choices=GENDER_CHOICES
     )
+
+class Cart(models.Model):
+    customer_data = models.ForeignKey(customer, on_delete=models.CASCADE)
+    product_data = models.ForeignKey(Product, on_delete=models.CASCADE)
+    product_count=models.PositiveIntegerField(default=1)
+
+
+class Order(models.Model):
+    customer_data = models.ForeignKey(customer, on_delete=models.CASCADE)
+
+    full_name = models.CharField(max_length=100)
+    address = models.TextField()
+    phone = models.CharField(max_length=15)
+
+    total_amount = models.IntegerField()
+
+    STATUS = (
+        ("Pending", "Pending"),
+        ("Paid", "Paid"),
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=STATUS,
+        default="Pending"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class OrderItem(models.Model):
+    order_data = models.ForeignKey(Order, on_delete=models.CASCADE)
+
+    product_data = models.ForeignKey(Product, on_delete=models.CASCADE)
+
+    quantity = models.PositiveIntegerField()
+
+    price = models.IntegerField()

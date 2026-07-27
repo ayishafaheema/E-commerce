@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+{%load crispy_forms_tags %}
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -96,9 +98,8 @@
             <div class="login-form">
                <form method="post">
                    {% csrf_token %}
-                   {{form}}
-                   {{form1}}
-                   {{form3}}
+                  {{ form|crispy }}
+                  {{ form1|crispy }}
                     <button type="submit">Update save</button>
 
                   <button type="submit" class="btn btn-secondary">Register</button>
