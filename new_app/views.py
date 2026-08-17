@@ -53,26 +53,42 @@ def customer_registration(request):
 
 
 def Login(request):
-    username=request.POST.get('uname')
-    password=request.POST.get('psw')
-    # print(username)
-    # print(password)
-    if request.method=="POST":
-        user=authenticate(username=username,password=password)
+
+    if request.method == "POST":
+
+        username = request.POST.get('uname')
+        password = request.POST.get('psw')
+
+        print("USERNAME:", username)
+        print("PASSWORD:", password)
+
+        user = authenticate(username=username, password=password)
+
+        print("USER:", user)
+
         if user is not None:
 
-            # session start
-            login(request,user)
+            print("LOGIN SUCCESS")
+
+            login(request, user)
+
+            print("is_seller:", user.is_seller)
+            print("is_customer:", user.is_customer)
+            print("is_staff:", user.is_staff)
+
             if user.is_seller:
                 return redirect('seller_view')
+
             elif user.is_customer:
                 return redirect('customer_view_product')
+
             elif user.is_staff:
                 return redirect('admin_view')
-        else:
-            print("invalid username or password")
-    return render(request, 'login.html')
 
+        else:
+            print("INVALID USERNAME OR PASSWORD")
+
+    return render(request, 'login.html')
 
 def logout_view(request):
     logout(request)

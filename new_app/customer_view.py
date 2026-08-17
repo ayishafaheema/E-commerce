@@ -17,8 +17,10 @@ def customer_base(request):
 
 def customer_view_product(request):
     product_data = Product.objects.all()
-    return render(request, "index.html", {"data": product_data})
+    print("Products:", product_data)
+    print("Count:", product_data.count())
 
+    return render(request, "index.html", {"data": product_data})
 def add_to_cart(request, product_id):
 
     try:
